@@ -1,6 +1,6 @@
 # Command Syntax
 
-A command is a tool that does a specific job, often more than one. What it actually does depends on what you ask it for, and every command follows the same format:
+Most Linux commands follow the same general structure:
 
 ```
 command [options] [arguments]
@@ -8,9 +8,13 @@ command [options] [arguments]
 
 | Part | Role | Example |
 |---|---|---|
-| `command` | The tool | `ls` |
-| `options` | **How**: which of its functions you want | `-l` |
-| `arguments` | **On what**: the target (destination) | `/etc` |
+| `command` | The program to run | `ls` |
+| `options` | Change the command's behavior | `-l` |
+| `arguments` | What the command operates on | `/etc` |
+
+```bash
+ls -l /etc
+```
 
 ## Options
 
@@ -29,16 +33,15 @@ There are two ways to write an option:
 
 ## Arguments
 
-The argument is the target the command works on: a file, a directory, a user, a service, etc.
+Arguments are usually files or directories, but depending on the command they can be other things too: a user, a group, a service, a package, etc.
 
 Without an argument, commands like `ls` work on the current directory.
 
-Each command only understands **its own type of target**:
+The command decides how to interpret its arguments:
 
 ```bash
-id demo     # ✅ id works with users
-ls demo     # looks for a file or directory named "demo"
-id /etc     # ❌ id looks for a user named "/etc"
+ls root     # looks for a file or directory named "root"
+id root     # looks for a user named "root"
 ```
 
 ## Spaces split the command
